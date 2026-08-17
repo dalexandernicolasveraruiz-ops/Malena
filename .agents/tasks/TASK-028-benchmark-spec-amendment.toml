@@ -1,0 +1,25 @@
+id = "TASK-028"
+title = "Benchmark spec amendment"
+status = "ready"
+area = "governance"
+depends_on = []
+
+goal = "Amend the TASK-001 specification to pin candidate artifacts, a reproducible protocol, and ownership of the focused test, without executing the benchmark yet."
+
+allowed_paths = [
+  ".agents/tasks/TASK-001-local-model-benchmark.toml",
+  ".agents/ownership.toml",
+]
+
+acceptance = [
+  "TASK-001 fixes these three artifacts: Action A functiongemma:270m-it-q8_0, Action B hf.co/LiquidAI/LFM2.5-350M-GGUF:Q4_K_M, and Conversation hf.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M",
+  "TASK-001 adds tests/unit/test_benchmark_models.py to its allowed_paths",
+  "ownership.toml assigns exactly that test to the adapters area",
+  "TASK-001 distinguishes COMMON RUNTIME ENVELOPE from ROLE-SPECIFIC FUNCTIONAL SUITES",
+  "TASK-001 requires reproducible methodology for fixtures, warmup, repetitions, seed when applicable, context <= 4096, temperature, P50/P95 latency, throughput, memory, Ollama version, exact tag, content digest, and observed backend/offload",
+  "Memory measurement identifies the exact process or source and never conflates the benchmark client with the model runner",
+  "Backend/offload must be derived from runtime evidence, not from GPU presence",
+  "Action A and Action B receive the action functional suite: tool selection, exact arguments, missing arguments, no_action, clarify, deny, and destructive safety canaries",
+  "Conversation receives its own Spanish conversation functional fixtures; action fixtures may be used only as cross-role diagnosis and never as its primary suitability criterion",
+  "TASK-001 remains a benchmark, not promotion: a valid outcome is that no candidate is suitable",
+]
