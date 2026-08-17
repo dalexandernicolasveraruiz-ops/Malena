@@ -1,0 +1,18 @@
+id = "TASK-020"
+title = "Canonicalize memory before confirmation"
+status = "completed"
+area = "skills"
+depends_on = ["TASK-015", "TASK-019"]
+
+goal = "Ensure the validated call shown and hashed for confirmation is byte-equivalent to normalized memory persistence."
+
+allowed_paths = [
+  "src/malena/skills/builtin.py",
+  "tests/unit/test_skills.py",
+]
+
+acceptance = [
+  "Memory key and value use NFKC before the orchestrator freezes the call",
+  "Compatibility characters shown to the user equal those persisted",
+  "Ordinary accents and case remain intact",
+]

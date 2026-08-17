@@ -1,0 +1,20 @@
+id = "TASK-012"
+title = "Validate learning data and artifacts"
+status = "completed"
+area = "learning"
+depends_on = ["TASK-007"]
+
+goal = "Ensure only strictly typed approved examples train a classifier that can abstain and save immutable atomic artifacts."
+
+allowed_paths = [
+  "src/malena/learning",
+  "tests/unit/test_learning.py",
+]
+
+acceptance = [
+  "approved must be an actual boolean and all example fields are validated",
+  "Malformed or unknown JSONL fields fail with a line number",
+  "Predictions below the configured threshold abstain with label null",
+  "Classifier artifacts validate a strict schema on load",
+  "Saving is mode 0600, atomic, and refuses to overwrite an artifact",
+]

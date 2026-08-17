@@ -1,0 +1,17 @@
+id = "TASK-027"
+title = "Remove volatile test count from status"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-024", "TASK-025", "TASK-026"]
+
+goal = "Keep project status accurate after final review fixes without embedding a count that becomes stale on every regression test."
+
+allowed_paths = [
+  "PROJECT_STATUS.md",
+  ".agents/tasks/TASK-027-final-verification-status.toml",
+]
+
+acceptance = [
+  "Status describes the passing full suite without a volatile numeric count",
+  "Git baseline remains the only foundation gate",
+]

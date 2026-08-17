@@ -1,0 +1,26 @@
+id = "TASK-018"
+title = "Make completion shared and release recoverable"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-014"]
+
+goal = "Prevent stale-worktree task reclaim and restore both task and claim after any capturable partial release failure."
+
+allowed_paths = [
+  "tools/agent_coordination.py",
+  "tools/validate_architecture.py",
+  "tests/unit/test_agent_coordination.py",
+  "tests/unit/test_architecture_validator.py",
+  "AGENTS.md",
+  "docs/AGENT_WORKFLOW.md",
+  ".agents/tasks/TASK-018-coordination-finalization.toml",
+]
+
+acceptance = [
+  "Completed-task markers are shared through git-common-dir and block stale worktrees",
+  "A partial archive exception restores active claim, ready task, and marker state",
+  "Only one active claim may use a worktree",
+  "Relative, from-malena, and aliased subprocess forms cannot bypass architecture rules",
+  "Completed tasks require completed dependencies and verify requires an agent",
+  "Release rejects placeholder or structurally empty handoffs",
+]

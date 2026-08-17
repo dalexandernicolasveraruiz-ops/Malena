@@ -1,0 +1,19 @@
+id = "TASK-026"
+title = "Make classifier fitting transactional"
+status = "completed"
+area = "learning"
+depends_on = ["TASK-023"]
+
+goal = "Publish classifier state only after the complete approved-example stream validates and include negation safety canaries."
+
+allowed_paths = [
+  "src/malena/learning/intent_classifier.py",
+  "tests/unit/test_learning.py",
+]
+
+acceptance = [
+  "An iterator failure leaves an unfitted classifier unsaveable",
+  "A failed refit preserves the prior complete model",
+  "Artifact exemplars must be normalized",
+  "Spanish negation and destructive mixed-intent canaries abstain",
+]

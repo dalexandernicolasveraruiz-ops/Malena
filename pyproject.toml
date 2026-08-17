@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malena-assistant"
+version = "0.1.0"
+description = "Local-first, trainable desktop assistant for Omarchy"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Private project" }
+authors = [{ name = "Nico" }]
+dependencies = []
+
+[project.scripts]
+malena = "malena.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

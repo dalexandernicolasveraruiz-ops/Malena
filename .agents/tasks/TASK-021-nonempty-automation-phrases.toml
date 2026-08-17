@@ -1,0 +1,17 @@
+id = "TASK-021"
+title = "Reject empty normalized automation phrases"
+status = "completed"
+area = "automations"
+depends_on = ["TASK-010"]
+
+goal = "Prevent punctuation-only automation phrases from matching unrelated punctuation-only input."
+
+allowed_paths = [
+  "src/malena/automations/registry.py",
+  "tests/unit/test_automations.py",
+]
+
+acceptance = [
+  "Every phrase must remain nonempty after router normalization",
+  "Punctuation-only definitions fail during registry construction",
+]

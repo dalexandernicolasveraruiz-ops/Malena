@@ -1,0 +1,21 @@
+id = "TASK-023"
+title = "Require evidence for classifier routing"
+status = "completed"
+area = "learning"
+depends_on = ["TASK-012"]
+
+goal = "Make the closed-set classifier abstain without known-feature coverage and explicit no-action training evidence."
+
+allowed_paths = [
+  "src/malena/learning/intent_classifier.py",
+  "tests/unit/test_learning.py",
+]
+
+acceptance = [
+  "Training requires at least one approved abstention label",
+  "Prediction requires both posterior threshold and minimum known-feature coverage",
+  "no_action, clarify, and deny winners return no executable label",
+  "Dangerous and unrelated held-out phrases abstain in regression tests",
+  "Unfitted classifiers cannot create immutable artifacts",
+  "Artifact schema persists all abstention parameters",
+]

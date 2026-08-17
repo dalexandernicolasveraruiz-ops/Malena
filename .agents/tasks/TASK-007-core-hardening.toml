@@ -1,0 +1,20 @@
+id = "TASK-007"
+title = "Harden core routing and orchestration"
+status = "completed"
+area = "core"
+depends_on = ["TASK-005"]
+
+goal = "Make core routing preserve user data, abstain on low confidence, depend only on ports, and translate execution boundary failures."
+
+allowed_paths = [
+  "src/malena/core",
+  "tests/unit/test_core.py",
+]
+
+acceptance = [
+  "Core imports no concrete skill implementation",
+  "Low-confidence tool proposals never execute",
+  "Planner and skill exceptions become safe structured responses",
+  "Spanish punctuation is accepted without lowercasing remembered values",
+  "Route and tool-call invariants reject malformed objects",
+]

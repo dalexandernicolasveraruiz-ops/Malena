@@ -1,0 +1,25 @@
+id = "TASK-024"
+title = "Publish reviewed foundation status"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-018", "TASK-022", "TASK-023"]
+
+goal = "Make user, security, roadmap, and coordination documentation match the reviewed executable foundation."
+
+allowed_paths = [
+  "README.md",
+  "PROJECT_STATUS.md",
+  "docs/ROADMAP.md",
+  "docs/SECURITY.md",
+  ".agents/README.md",
+  ".gitignore",
+  ".agents/tasks/TASK-024-foundation-status.toml",
+]
+
+acceptance = [
+  "Quick-start commands reflect exact interactive confirmation",
+  "Implemented and pending lists match executable behavior",
+  "Roadmap distinguishes completed foundation from model, audit, voice, and daemon work",
+  "Bootstrap completion markers are ignored and documented",
+  "Status names the reviewed baseline commit as the only remaining foundation gate",
+]

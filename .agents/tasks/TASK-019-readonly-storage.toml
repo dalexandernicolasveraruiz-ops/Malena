@@ -1,0 +1,20 @@
+id = "TASK-019"
+title = "Keep memory reads physically read-only"
+status = "completed"
+area = "adapters"
+depends_on = ["TASK-016"]
+
+goal = "Open existing memory in SQLite read-only mode for queries and make every migration step transactional."
+
+allowed_paths = [
+  "src/malena/adapters/sqlite_memory.py",
+  "tests/unit/test_storage.py",
+]
+
+acceptance = [
+  "Recall, search, history, and list use a read-only SQLite URI",
+  "A legacy schema read fails without changing user_version or creating sidecars",
+  "A write upgrades a legacy schema before mutation",
+  "FTS rebuild and user_version advance commit in one transaction",
+  "A failed migration leaves the previous version fully retryable",
+]

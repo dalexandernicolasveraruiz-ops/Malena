@@ -1,0 +1,12 @@
+[automation]
+id = "morning.status"
+version = 1
+description = "Resume la hora y el estado del equipo"
+risk = "read_only"
+phrases = ["resumen de la manana", "como empieza el dia"]
+
+[[steps]]
+action = "clock.now"
+
+[[steps]]
+action = "system.status"

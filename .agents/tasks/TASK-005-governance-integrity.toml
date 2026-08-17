@@ -1,0 +1,22 @@
+id = "TASK-005"
+title = "Make governance maps exhaustive"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-004"]
+
+goal = "Make ownership boundaries exclusive and validate task schemas, ownership, dependency graphs, and required governance artifacts."
+
+allowed_paths = [
+  ".agents/ownership.toml",
+  ".agents/tasks",
+  "tools/validate_architecture.py",
+  "tests/unit/test_architecture_validator.py",
+]
+
+acceptance = [
+  "Every governed repository file has exactly one owner",
+  "Ownership paths never overlap and area dependencies are acyclic",
+  "Every task has a strict schema and only references paths owned by its area",
+  "Blocked, ready, and completed task states agree with dependency states",
+  "Malformed maps and tasks have focused regression tests",
+]

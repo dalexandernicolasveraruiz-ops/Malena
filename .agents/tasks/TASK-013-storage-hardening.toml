@@ -1,0 +1,20 @@
+id = "TASK-013"
+title = "Version and protect SQLite memory"
+status = "completed"
+area = "adapters"
+depends_on = ["TASK-008"]
+
+goal = "Migrate SQLite memory monotonically while preserving history, private permissions, bounded search, and rollback."
+
+allowed_paths = [
+  "src/malena/adapters/sqlite_memory.py",
+  "tests/unit/test_storage.py",
+]
+
+acceptance = [
+  "Legacy version-zero databases migrate without losing memories",
+  "Schema version never moves backward and future versions are rejected",
+  "Replacing a memory records history and the prior value can be restored",
+  "Data directory and SQLite sidecar files are private to the user",
+  "FTS input is treated as terms and search limits are bounded",
+]

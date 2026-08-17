@@ -1,0 +1,21 @@
+id = "TASK-022"
+title = "Contain CLI configuration and load errors"
+status = "completed"
+area = "integration"
+depends_on = ["TASK-017", "TASK-021"]
+
+goal = "Keep malformed optional state from shadowing deterministic commands or exposing tracebacks and paths."
+
+allowed_paths = [
+  "src/malena/cli.py",
+  "src/malena/config.py",
+  "tests/integration/test_cli.py",
+]
+
+acceptance = [
+  "Known deterministic commands do not load unrelated automation files",
+  "Malformed automation or SQLite state returns a generic nonzero error without traceback",
+  "XDG defaults are honored for data, state, and config",
+  "Empty or relative MALENA and XDG path overrides are rejected before filesystem access",
+  "Automation directory override must be absolute",
+]

@@ -1,0 +1,20 @@
+id = "TASK-009"
+title = "Align CLI with safety outcomes"
+status = "completed"
+area = "integration"
+depends_on = ["TASK-007"]
+
+goal = "Make CLI exit status, dry-run, persistent storage selection, and automation precedence reflect core policy decisions."
+
+allowed_paths = [
+  "src/malena/cli.py",
+  "tests/integration/test_cli.py",
+]
+
+acceptance = [
+  "Persistent memory writes report confirmation and do not touch SQLite",
+  "Dry-run and read-only commands leave a clean data directory untouched",
+  "Known deterministic commands cannot be shadowed by automation phrases",
+  "Unknown, denied, failed, and confirmation-pending requests return nonzero",
+  "Successful automation output includes each step result",
+]

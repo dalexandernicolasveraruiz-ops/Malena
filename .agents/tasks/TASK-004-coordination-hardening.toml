@@ -1,0 +1,26 @@
+id = "TASK-004"
+title = "Harden multi-agent coordination"
+status = "completed"
+area = "governance"
+depends_on = []
+
+goal = "Make claims shared across worktrees, tied to ready tasks and Git baselines, and impossible to release without a verified handoff."
+
+allowed_paths = [
+  "tools/agent_coordination.py",
+  "tests/unit/test_agent_coordination.py",
+  "docs/AGENT_WORKFLOW.md",
+  "AGENTS.md",
+  ".agents/templates/handoff.md",
+  ".agents/tasks/TASK-004-coordination-hardening.toml",
+  "bin/check",
+  ".gitignore",
+]
+
+acceptance = [
+  "Claims and lock are shared by all worktrees of one repository",
+  "Claims require a ready task, clean allowed scopes, and a baseline commit",
+  "Deleted, renamed, type-changed, staged, unstaged, and untracked paths are verified",
+  "Release requires a complete handoff and repeats scope verification",
+  "Coordination tests run from any working directory",
+]

@@ -1,0 +1,25 @@
+id = "TASK-014"
+title = "Enforce imports and task completion"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-005", "TASK-013"]
+
+goal = "Compare Python imports to ownership dependencies and make release complete its task without an unclaimed manual edit."
+
+allowed_paths = [
+  "tools/agent_coordination.py",
+  "tools/validate_architecture.py",
+  "tests/unit/test_agent_coordination.py",
+  "tests/unit/test_architecture_validator.py",
+  "AGENTS.md",
+  "docs/AGENT_WORKFLOW.md",
+  ".agents/tasks/TASK-014-governance-enforcement.toml",
+]
+
+acceptance = [
+  "Every cross-area import must appear in the ownership dependency graph",
+  "Core-to-skills imports fail architecture validation",
+  "Runtime subprocess calls require an allowed area, timeout, and shell=False",
+  "Release atomically changes a ready task to completed before removing its claim",
+  "A release failure restores the original task state",
+]

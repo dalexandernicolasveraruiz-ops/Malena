@@ -1,0 +1,20 @@
+id = "TASK-017"
+title = "Confirm exact calls interactively"
+status = "completed"
+area = "integration"
+depends_on = ["TASK-015", "TASK-016"]
+
+goal = "Let an interactive CLI user inspect and confirm an exact medium-risk call without persisting before consent."
+
+allowed_paths = [
+  "src/malena/cli.py",
+  "tests/integration/test_cli.py",
+]
+
+acceptance = [
+  "Default noninteractive use reports confirmation required and writes nothing",
+  "--confirm displays canonical tool name, arguments, expiry, and bound code",
+  "Only the displayed exact code permits the one-shot token to reach orchestration",
+  "Wrong input, EOF, changed reroute, or expired token writes nothing",
+  "A confirmed memory write persists and can be recalled in a new process",
+]

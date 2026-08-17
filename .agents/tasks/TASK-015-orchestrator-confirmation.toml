@@ -1,0 +1,20 @@
+id = "TASK-015"
+title = "Integrate exact confirmation in orchestration"
+status = "completed"
+area = "core"
+depends_on = ["TASK-006", "TASK-007"]
+
+goal = "Issue and consume exact-call confirmation challenges around medium-risk skill execution."
+
+allowed_paths = [
+  "src/malena/core",
+  "tests/unit/test_core.py",
+]
+
+acceptance = [
+  "Validated medium-risk calls receive an expiring challenge",
+  "Only the token bound to the identical rerouted call permits execution",
+  "Invalid or expired tokens execute nothing and issue a fresh challenge",
+  "Dry-run previews medium calls without issuing or consuming confirmation",
+  "Confirmation metadata is explicit in AssistantResponse",
+]

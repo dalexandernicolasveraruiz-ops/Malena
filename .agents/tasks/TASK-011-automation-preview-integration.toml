@@ -1,0 +1,19 @@
+id = "TASK-011"
+title = "Use automation preflight for CLI dry-run"
+status = "completed"
+area = "integration"
+depends_on = ["TASK-010"]
+
+goal = "Make CLI automation previews use the same policy and full-step validation as real execution."
+
+allowed_paths = [
+  "src/malena/cli.py",
+  "tests/integration/test_cli.py",
+]
+
+acceptance = [
+  "Dry-run validates workflow policy, registered skills, and arguments",
+  "Dry-run prints each proposed typed step without executing it",
+  "Invalid or denied automation preview returns nonzero",
+  "Preview creates no persistent database",
+]

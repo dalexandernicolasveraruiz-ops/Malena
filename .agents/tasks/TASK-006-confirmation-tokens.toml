@@ -1,0 +1,19 @@
+id = "TASK-006"
+title = "Implement exact-call confirmation tokens"
+status = "completed"
+area = "core"
+depends_on = []
+
+goal = "Bind medium-risk confirmation to the exact tool name and canonical arguments with one-shot expiry."
+
+allowed_paths = [
+  "src/malena/core/confirmation.py",
+  "tests/unit/test_confirmation.py",
+]
+
+acceptance = [
+  "Token is bound to a canonical hash of tool name and arguments",
+  "Token expires and can be consumed only once",
+  "Changed arguments never reuse an earlier confirmation",
+  "Implementation uses no model confidence or prompt text as authorization",
+]

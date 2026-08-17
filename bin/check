@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$ROOT:$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+cd "$ROOT"
+
+python -m unittest discover -s "$ROOT/tests" -p "test_*.py" -v
+python "$ROOT/tools/validate_architecture.py"

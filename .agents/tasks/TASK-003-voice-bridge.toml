@@ -1,0 +1,18 @@
+id = "TASK-003"
+title = "Integrate the one-shot Voxtype bridge"
+status = "blocked"
+area = "integration"
+depends_on = ["TASK-002", "TASK-006"]
+
+goal = "Route Super+M dictation to Malena while preserving normal Voxtype dictation."
+
+allowed_paths = [
+  "bin/malena-voxtype-bridge",
+  "tests/integration/test_voxtype_bridge.py",
+]
+
+acceptance = [
+  "Bridge authorization is one-shot and expires",
+  "Failure passes original transcript through",
+  "No raw audio is retained",
+]

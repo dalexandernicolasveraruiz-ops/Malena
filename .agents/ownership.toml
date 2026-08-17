@@ -1,0 +1,91 @@
+architecture_version = 1
+
+[[areas]]
+name = "core"
+paths = [
+  "src/malena/core",
+  "tests/unit/test_core.py",
+  "tests/unit/test_confirmation.py",
+]
+depends_on = []
+
+[[areas]]
+name = "skills"
+paths = [
+  "src/malena/skills",
+  "tests/unit/test_skills.py",
+]
+depends_on = ["core"]
+
+[[areas]]
+name = "adapters"
+paths = [
+  "src/malena/adapters",
+  "tests/unit/test_storage.py",
+  "tests/unit/test_ollama_adapter.py",
+  "tools/benchmark_models.py",
+  "tests/fixtures/model_benchmark",
+  "docs/reports",
+]
+depends_on = ["core"]
+
+[[areas]]
+name = "automations"
+paths = [
+  "src/malena/automations",
+  "automations",
+  "tests/unit/test_automations.py",
+]
+depends_on = ["core", "skills"]
+
+[[areas]]
+name = "learning"
+paths = [
+  "src/malena/learning",
+  "training",
+  "docs/TRAINING.md",
+  "tests/unit/test_learning.py",
+]
+depends_on = ["core"]
+
+[[areas]]
+name = "integration"
+paths = [
+  "src/malena/__init__.py",
+  "src/malena/__main__.py",
+  "src/malena/cli.py",
+  "src/malena/config.py",
+  "bin/malena",
+  "bin/malena-voxtype-bridge",
+  "config",
+  "tests/integration",
+]
+depends_on = ["core", "skills", "adapters", "automations", "learning"]
+
+[[areas]]
+name = "governance"
+paths = [
+  ".gitignore",
+  "AGENTS.md",
+  "CONTRIBUTING.md",
+  "PROJECT_STATUS.md",
+  "README.md",
+  "pyproject.toml",
+  ".agents",
+  "bin/agent",
+  "bin/check",
+  "docs/ARCHITECTURE.md",
+  "docs/AGENT_WORKFLOW.md",
+  "docs/ROADMAP.md",
+  "docs/SECURITY.md",
+  "docs/contracts",
+  "docs/decisions",
+  "tools/__init__.py",
+  "tools/agent_coordination.py",
+  "tools/validate_architecture.py",
+  "tests/__init__.py",
+  "tests/unit/__init__.py",
+  "tests/unit/test_agent_coordination.py",
+  "tests/unit/test_architecture_validator.py",
+]
+depends_on = ["core", "skills", "adapters", "automations", "learning", "integration"]

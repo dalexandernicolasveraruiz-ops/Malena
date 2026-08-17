@@ -1,0 +1,20 @@
+id = "TASK-008"
+title = "Enforce strict skill validation"
+status = "completed"
+area = "skills"
+depends_on = ["TASK-007"]
+
+goal = "Reject malformed or extra tool arguments and classify persistent writes according to the security contract."
+
+allowed_paths = [
+  "src/malena/skills",
+  "tests/unit/test_skills.py",
+]
+
+acceptance = [
+  "Every built-in skill rejects non-object arguments and unknown fields",
+  "String fields reject null, arrays, numbers, and empty values without coercion",
+  "memory.remember is medium risk and cannot execute without confirmation",
+  "External commands use a resolved executable, argv, timeout, and explicit shell=False",
+  "Validation remains deterministic and side-effect free",
+]

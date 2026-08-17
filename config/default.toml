@@ -1,0 +1,28 @@
+[assistant]
+name = "Malena"
+locale = "es"
+timezone = "local"
+
+[runtime]
+mode = "offline"
+log_level = "INFO"
+desktop_actions = true
+
+[models]
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434"
+action_model = "functiongemma:270m"
+conversation_model = "LiquidAI/lfm2.5-1.2b-instruct:q4_k_m"
+context_tokens = 4096
+
+[routing]
+classifier_threshold = 0.92
+planner_timeout_seconds = 20
+
+[policy]
+confirm_medium_risk = true
+disable_high_risk = true
+
+[memory]
+retain_raw_audio = false
+retain_transcripts = false

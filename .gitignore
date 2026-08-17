@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Bootstrap coordination state before Git exists. Once Git is initialized,
+# agents share private state under the repository's common Git directory.
+.agents/claims/*.json
+.agents/coordination.lock
+.agents/history/*.json
+.agents/completions/*.json
+.agents/events.jsonl
+
+# Runtime and training artifacts contain private user data.
+data/
+artifacts/
+checkpoints/
+*.gguf
+*.safetensors

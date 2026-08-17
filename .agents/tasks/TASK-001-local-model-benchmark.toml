@@ -1,0 +1,19 @@
+id = "TASK-001"
+title = "Benchmark local action and conversation models"
+status = "ready"
+area = "adapters"
+depends_on = []
+
+goal = "Measure Spanish tool accuracy, latency, and memory on this machine before selecting production model tags."
+
+allowed_paths = [
+  "tools/benchmark_models.py",
+  "tests/fixtures/model_benchmark",
+  "docs/reports/local-model-benchmark.md",
+]
+
+acceptance = [
+  "FunctionGemma 270M, LFM2.5-350M, and LFM2.5-1.2B are measured",
+  "No model is promoted from vendor benchmarks alone",
+  "Report includes exact hardware and runtime settings",
+]

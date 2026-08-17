@@ -1,0 +1,19 @@
+id = "TASK-016"
+title = "Open persistent memory lazily"
+status = "completed"
+area = "adapters"
+depends_on = ["TASK-013"]
+
+goal = "Delay SQLite creation and migration until a memory operation truly requires persistent storage."
+
+allowed_paths = [
+  "src/malena/adapters/sqlite_memory.py",
+  "tests/unit/test_storage.py",
+]
+
+acceptance = [
+  "Construction and close create no directory or database",
+  "Missing recall, search, history, restore, and list return empty without creation",
+  "First remember creates the protected database and delegates all behavior",
+  "An existing database opens only on the first requested operation",
+]

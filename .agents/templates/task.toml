@@ -1,0 +1,18 @@
+id = "TASK-000"
+title = "Short task title"
+status = "ready"
+area = "core"
+depends_on = []
+
+goal = "One measurable outcome."
+
+allowed_paths = [
+  "src/malena/example.py",
+  "tests/unit/test_example.py",
+]
+
+acceptance = [
+  "Focused tests pass",
+  "No public contract changes",
+  "Handoff documents risks and next step",
+]

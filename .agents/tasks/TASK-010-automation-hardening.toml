@@ -1,0 +1,20 @@
+id = "TASK-010"
+title = "Preflight declarative automations"
+status = "completed"
+area = "automations"
+depends_on = ["TASK-008", "TASK-009"]
+
+goal = "Strictly parse and fully preflight automation workflows before any registered skill executes."
+
+allowed_paths = [
+  "src/malena/automations",
+  "tests/unit/test_automations.py",
+]
+
+acceptance = [
+  "Unknown fields and incorrectly typed TOML values are rejected",
+  "All skills, arguments, risk levels, and policies validate before step one",
+  "Preview performs no skill execution",
+  "Execution exceptions become generic failed step results",
+  "Continued failures leave the workflow result unsuccessful",
+]

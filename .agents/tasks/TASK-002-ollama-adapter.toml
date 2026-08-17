@@ -1,0 +1,18 @@
+id = "TASK-002"
+title = "Implement validated Ollama planner adapter"
+status = "blocked"
+area = "adapters"
+depends_on = ["TASK-001"]
+
+goal = "Convert local model tool proposals into core Route objects without allowing execution bypass."
+
+allowed_paths = [
+  "src/malena/adapters/ollama.py",
+  "tests/unit/test_ollama_adapter.py",
+]
+
+acceptance = [
+  "Unknown tools and malformed arguments are rejected",
+  "Network access is restricted to configured loopback endpoint by default",
+  "Contract tests use a fake HTTP server and require no model download",
+]

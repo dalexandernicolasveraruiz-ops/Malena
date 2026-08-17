@@ -1,0 +1,18 @@
+id = "TASK-025"
+title = "Rollback failed history publication"
+status = "completed"
+area = "governance"
+depends_on = ["TASK-018"]
+
+goal = "Remove a released-history file when its atomic replace succeeds but directory fsync reports failure."
+
+allowed_paths = [
+  "tools/agent_coordination.py",
+  "tests/unit/test_agent_coordination.py",
+]
+
+acceptance = [
+  "History publication is inside archive_claim rollback handling",
+  "A history-directory fsync failure leaves ready task, active claim, zero history, and zero marker",
+  "Retry creates exactly one released history record",
+]
