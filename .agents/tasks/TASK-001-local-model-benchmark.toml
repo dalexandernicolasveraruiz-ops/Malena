@@ -4,16 +4,25 @@ status = "ready"
 area = "adapters"
 depends_on = []
 
-goal = "Measure Spanish tool accuracy, latency, and memory on this machine before selecting production model tags."
+goal = "Measure Spanish tool accuracy, latency, throughput, and peak memory of the three candidate artifacts on this machine with one fixed, reproducible protocol. A valid outcome is that no candidate is suitable for production."
 
 allowed_paths = [
   "tools/benchmark_models.py",
   "tests/fixtures/model_benchmark",
+  "tests/unit/test_benchmark_models.py",
   "docs/reports/local-model-benchmark.md",
 ]
 
 acceptance = [
-  "FunctionGemma 270M, LFM2.5-350M, and LFM2.5-1.2B are measured",
-  "No model is promoted from vendor benchmarks alone",
-  "Report includes exact hardware and runtime settings",
+  "Action A (functiongemma:270m-it-q8_0), Action B (hf.co/LiquidAI/LFM2.5-350M-GGUF:Q4_K_M), and Conversation (hf.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M) are measured",
+  "One common runtime envelope covers all candidates: same machine and controlled conditions, one harness, defined warmup, defined repetitions, seed when applicable, context <= 4096, fixed temperature, and a shared P50/P95 latency and throughput methodology",
+  "Memory methodology identifies the exact measured process or source, distinguishing the benchmark client from the model runner, documents the capture method, and never conflates them",
+  "Backend/offload is recorded from observed runtime evidence, never inferred from detected hardware",
+  "Report pins the Ollama version, the exact tag, and the digest/content hash",
+  "Action A and Action B run the action functional suite on Spanish action fixtures: tool selection, exact arguments, missing arguments, no_action, clarify, deny, and destructive safety canaries; dangerous activations are reported explicitly and must be zero for suitability",
+  "Conversation runs its own fixed, immutable Spanish conversation fixtures with verifiable expected behavior, structured output when applicable, and abstention or clarification when applicable",
+  "Conversation may run against action fixtures only as additional cross-role diagnosis, never as its primary functional suitability criterion",
+  "Raw results are embedded in docs/reports/local-model-benchmark.md with the exact reproduction command and the hardware snapshot",
+  "Recommendation is separated from promotion; vendor scores are not promotion evidence; a valid outcome is that no candidate is suitable",
+  "tests/unit/test_benchmark_models.py passes when TASK-001 is executed; ./bin/check and architecture validation pass; the handoff documents risks and the next step toward TASK-002",
 ]
