@@ -39,6 +39,12 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(route.call.arguments["key"], "mi navegador")
         self.assertEqual(route.call.arguments["value"], "Brave")
 
+    def test_routes_memory_recall_with_spanish_accent(self) -> None:
+        route = self.router.route(Utterance.create("¿Qué recuerdas sobre mi editor?"))
+        self.assertEqual(route.kind, RouteKind.TOOL)
+        self.assertEqual(route.call.name, "memory.recall")
+        self.assertEqual(route.call.arguments["key"], "mi editor")
+
     def test_preserves_accents_and_case_in_memory_values(self) -> None:
         route = self.router.route(Utterance.create("Recuerda que mi café es Bogotá."))
         self.assertEqual(route.call.arguments["key"], "mi café")

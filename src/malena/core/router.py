@@ -21,7 +21,7 @@ class DeterministicRouter:
         re.IGNORECASE,
     )
     _recall = re.compile(
-        r"^(?:que\s+)?recuerdas\s+(?:de|sobre)\s+(?P<key>.+)$",
+        r"^(?:qu[eé]\s+)?recuerdas\s+(?:de|sobre)\s+(?P<key>.+)$",
         re.IGNORECASE,
     )
     _open = re.compile(r"^abre\s+(?:el\s+|la\s+)?(?P<app>.+)$", re.IGNORECASE)
